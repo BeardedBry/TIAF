@@ -1,26 +1,236 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Reset all margins and padding */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
   }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* background: linear-gradient(135deg, #0d1a0d 0%, #1a2e1a 30%, #0a0a0a 70%, #000000 100%); */
+  color: #f5f5f5;
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  
+  .scrollbar-track-white\/10 {
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  }
+  
+  .scrollbar-thumb-scrollbar-gradient {
+    scrollbar-color: #d4af37 transparent;
+  }
+  
+  .hover\:scrollbar-thumb-scrollbar-hover-gradient:hover {
+    scrollbar-color: #ffffff transparent;
+  }
+}
+
+/* Webkit scrollbar styles - matching CSS exactly */
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .scrollbar-track-white\/10::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+  }
+  
+  .scrollbar-thumb-scrollbar-gradient::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #d4af37, #ffffff);
+    border-radius: 4px;
+  }
+  
+  .scrollbar-thumb-scrollbar-gradient::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ffffff, #d4af37);
+  }
+}
+
+/* 1920s Art Deco Golden Frame Styles */
+@layer utilities {
+  .golden-frame {
+    position: relative;
+    background: 
+      linear-gradient(135deg, #d4af37 0%, #f4d03f 25%, #d4af37 50%, #b8941f 75%, #d4af37 100%);
+    padding: 16px;
+    border-radius: 0;
+    box-shadow: 
+      0 0 30px rgba(212, 175, 55, 0.5),
+      inset 0 0 30px rgba(255, 255, 255, 0.15),
+      0 0 60px rgba(0, 0, 0, 0.4),
+      0 0 0 2px rgba(255, 255, 255, 0.1);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .golden-frame::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    background: 
+      repeating-linear-gradient(
+        45deg,
+        transparent 0px,
+        transparent 8px,
+        rgba(255, 255, 255, 0.1) 8px,
+        rgba(255, 255, 255, 0.1) 16px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent 0px,
+        transparent 8px,
+        rgba(255, 255, 255, 0.05) 8px,
+        rgba(255, 255, 255, 0.05) 16px
+      );
+    pointer-events: none;
+  }
+  
+  .golden-frame::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      /* Art Deco geometric patterns */
+      linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 25%, transparent 50%, rgba(255, 255, 255, 0.1) 75%, transparent 100%),
+      linear-gradient(0deg, transparent 0%, rgba(255, 255, 255, 0.1) 25%, transparent 50%, rgba(255, 255, 255, 0.1) 75%, transparent 100%),
+      /* Diamond pattern */
+      repeating-linear-gradient(
+        45deg,
+        transparent 0px,
+        transparent 20px,
+        rgba(255, 255, 255, 0.08) 20px,
+        rgba(255, 255, 255, 0.08) 22px,
+        transparent 22px,
+        transparent 40px
+      );
+    background-size: 100% 100%, 100% 100%, 40px 40px;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+  
+  .frame-content {
+    background: rgba(0, 0, 0, 0.85);
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+  }
+  
+  /* Art Deco Corner Decorations */
+  .frame-corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, #d4af37, #f4d03f, #b8941f);
+    box-shadow: 
+      0 0 15px rgba(212, 175, 55, 0.7),
+      inset 0 0 10px rgba(255, 255, 255, 0.2);
+  }
+  
+  .frame-corner.top-left {
+    top: -20px;
+    left: -20px;
+    clip-path: polygon(0% 0%, 100% 0%, 0% 100%);
+  }
+  
+  .frame-corner.top-right {
+    top: -20px;
+    right: -20px;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%);
+  }
+  
+  .frame-corner.bottom-left {
+    bottom: -20px;
+    left: -20px;
+    clip-path: polygon(0% 0%, 0% 100%, 100% 100%);
+  }
+  
+  .frame-corner.bottom-right {
+    bottom: -20px;
+    right: -20px;
+    clip-path: polygon(0% 100%, 100% 0%, 100% 100%);
+  }
+  
+  .frame-corner::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+  
+  /* Art Deco Side Decorations */
+  .frame-side-decoration {
+    position: absolute;
+    background: linear-gradient(90deg, #d4af37, #f4d03f, #d4af37);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+  }
+  
+  .frame-side-decoration.top {
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 30px;
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  }
+  
+  .frame-side-decoration.bottom {
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 30px;
+    clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+  }
+  
+  .frame-side-decoration.left {
+    left: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 200px;
+    clip-path: polygon(0% 20%, 100% 0%, 100% 80%, 0% 100%);
+  }
+  
+  .frame-side-decoration.right {
+    right: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 200px;
+    clip-path: polygon(0% 0%, 100% 20%, 100% 100%, 0% 80%);
+  }
 }
