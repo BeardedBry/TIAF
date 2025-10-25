@@ -15,49 +15,56 @@ export default function Home() {
 
       <div className="z-10 w-full golden-frame">
         <div className="frame-content">
-        {/* Header */}
-        <header className="text-center mb-6 flex gap-2 justify-center items-top mx-auto max-w-4xl p-5">
 
-          <div className='flex-grow-2 w-full'>
-            <h1 className="font-cinzel text-3xl font-semibold text-gold drop-shadow-lg tracking-widest-lg animate-shimmer ">
-              <span className="text-2xl opacity-70 text-gold whitespace-nowrap w-full">✦ </span>
-              Treasure Hidden in a Field
-              <span className="text-2xl opacity-70 text-gold"> ✦</span>
-            </h1>
-            <div className="flex justify-center items-center mt-6">
-              <Image src="/Tres22re2.jpg" alt="Treasure" width={400} height={200} className="h-auto rounded-lg drop-shadow-xl drop-shadow-[#ad7f28] transition-all duration-300  hover:drop-shadow-2xl hover:drop-shadow-amber-400" />
-            </div>
+
+          <div className="text-center text-3xl py-3">
+            <span className="text-2xl opacity-70 text-gold whitespace-nowrap w-full">✦ </span>
+            Treasure Hidden in a Field
+            <span className="text-2xl opacity-70 text-gold"> ✦</span>
           </div>
 
-          <p className="text-xl text-red-500 p-4 rounded-lg text-justify indent-6 mb-5 leading-relaxed text-text-gray flex-shrink-1 self-center">
-            Matthew 13:44
-            The kingdom of heaven is like treasure hidden in a field. When a man found it, he hid it again, and then for joy went and sold all that he had and bought that field.
-          </p>
-        </header>
+          {/* Header */}
+          <header className="text-center mb-6 flex gap-2 justify-center items-top mx-auto p-5">
 
-        {/* Main Content */}
-        <main className="w-full max-w-6xl mx-auto">
+            <div className='flex-grow-2 w-full'>
 
-          <div className="bg-white/10 rounded-lg p-8">
+
+              <h1 className="font-cinzel text-3xl font-semibold text-gold drop-shadow-lg tracking-widest-lg animate-shimmer ">
+              </h1>
+              <div className="flex justify-center items-center mt-6 blended-image">
+                <Image src="/Tres22re2.jpg" alt="Treasure" width={300} height={200} className="h-auto rounded-lg" />
+              </div>
+            </div>
+
+            <p className="text-2xl text-red-500 p-4 text-justify rounded-lg indent-6 mb-5 leading-relaxed text-text-gray flex-shrink-1 self-start">
+              Matthew 13:44
+              The kingdom of heaven is like treasure hidden in a field. When a man found it, he hid it again, and then for joy went and sold all that he had and bought that field.
+            </p>
+          </header>
+
+          {/* Main Content */}
+          <main className="w-full max-w-6xl mx-auto">
+
+            <div className="bg-white/10 rounded-lg p-8">
               {/* First Body of Text */}
               <section className="mb-12 transition-all duration-300 hover:shadow-text-hover bg-opacity-5">
-                <p className="text-lg text-justify indent-6 mb-5 leading-relaxed text-text-gray p-8">
+                <p className="text-xl text-justify indent-6 mb-5 leading-relaxed text-text-gray">
                   In the depths of forgotten fields, where shadows dance with moonlight, lies a secret that has waited centuries to be discovered.
                   The treasure hidden beneath the earth speaks of ancient wisdom and divine purpose, calling to those who seek truth beyond the surface of ordinary life.
                 </p>
-                <p className="text-lg text-justify indent-6 mb-5 leading-relaxed text-text-gray">
+                <p className="text-xl text-justify indent-6 mb-5 leading-relaxed text-text-gray">
                   This sacred ground holds more than gold or precious stones—it contains the very essence of faith, hope, and eternal promise.
                   Like the parable of the treasure hidden in a field, the greatest riches are often found in the most unexpected places, waiting for those with eyes to see and hearts to receive.
                 </p>
               </section>
 
               {/* Second Body of Text */}
-              <section className="mb-12 p-10 rounded-lg transition-all duration-300 hover:shadow-text-hover  bg-opacity-5">
-                <p className="text-lg text-justify indent-6 mb-5 leading-relaxed text-text-gray">
+              <section className="mb-12 rounded-lg transition-all duration-300 hover:shadow-text-hover bg-opacity-5">
+                <p className="text-xl text-justify indent-6 mb-5 leading-relaxed text-text-gray">
                   The journey to discover this treasure requires more than physical searching—it demands spiritual awakening and divine guidance.
                   Through prayer, study, and fellowship with believers, we uncover the mysteries that have been hidden in plain sight, treasures that transform not just our circumstances, but our very souls.
                 </p>
-                <p className="text-lg text-justify indent-6 mb-5 leading-relaxed text-text-gray">
+                <p className="text-xl text-justify indent-6 mb-5 leading-relaxed text-text-gray">
                   As we gather together in worship and community, we find that the greatest treasure is not buried in distant fields, but lives within the hearts of those who seek God's kingdom.
                   The church becomes our field, and within its walls, we discover the priceless gift of salvation, fellowship, and eternal life.
                 </p>
@@ -92,20 +99,20 @@ export default function Home() {
                   ))}
                 </div>
               </section>
-          </div>
-        </main>
-        
-        {/* Art Deco Corner Elements */}
-        <div className="frame-corner top-left"></div>
-        <div className="frame-corner top-right"></div>
-        <div className="frame-corner bottom-left"></div>
-        <div className="frame-corner bottom-right"></div>
-        
-        {/* Art Deco Side Decorations */}
-        <div className="frame-side-decoration top"></div>
-        <div className="frame-side-decoration bottom"></div>
-        <div className="frame-side-decoration left"></div>
-        <div className="frame-side-decoration right"></div>
+            </div>
+          </main>
+
+          {/* Art Deco Corner Elements */}
+          <div className="frame-corner top-left"></div>
+          <div className="frame-corner top-right"></div>
+          <div className="frame-corner bottom-left"></div>
+          <div className="frame-corner bottom-right"></div>
+
+          {/* Art Deco Side Decorations */}
+          <div className="frame-side-decoration top"></div>
+          <div className="frame-side-decoration bottom"></div>
+          <div className="frame-side-decoration left"></div>
+          <div className="frame-side-decoration right"></div>
         </div>
       </div >
     </div >

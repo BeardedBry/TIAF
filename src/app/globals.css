@@ -133,7 +133,9 @@ body {
   }
   
   .frame-content {
-    background: rgba(0, 0, 0, 0.85);
+    background: 
+      radial-gradient(ellipse at center, rgba(10, 20, 10, 0.9) 0%, rgba(5, 10, 5, 0.95) 100%),
+      linear-gradient(135deg, rgba(13, 26, 13, 0.8) 0%, rgba(8, 16, 8, 0.9) 50%, rgba(5, 10, 5, 0.95) 100%);
     position: relative;
     z-index: 1;
     padding: 2rem;
@@ -232,5 +234,50 @@ body {
     width: 30px;
     height: 200px;
     clip-path: polygon(0% 0%, 100% 20%, 100% 100%, 0% 80%);
+  }
+  
+  /* Image Blending Styles */
+  .blended-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  
+  .blended-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(ellipse at center, transparent 0%, transparent 30%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.8) 100%),
+      linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  .blended-image::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background: 
+      radial-gradient(ellipse at center, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+      linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 50%, rgba(212, 175, 55, 0.05) 100%);
+    z-index: -1;
+    filter: blur(10px);
+  }
+  
+  .blended-image img {
+    transition: all 0.3s ease;
+    filter: contrast(1.1) saturate(1.2);
+  }
+  
+  .blended-image:hover img {
+    filter: contrast(1.2) saturate(1.3) brightness(1.1);
+    transform: scale(1.02);
   }
 }
